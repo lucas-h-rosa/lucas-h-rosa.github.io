@@ -1,0 +1,60 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { site } from "@/data/site";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import { MotionProvider } from "@/components/motion-provider";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: `${site.name} — ${site.role}`,
+  description: site.headline,
+  openGraph: {
+    title: `${site.name} — ${site.role}`,
+    description: site.headline,
+    locale: "pt_BR",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#090c13" },
+  ],
+};
+
+// Aplica o tema antes da hidratação para evitar o "flash" de tema errado.
+// O padrão é escuro; só vira claro se o visitante escolheu isso antes.
+const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t!=="light")}catch(e){document.documentElement.classList.add("dark")}`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} dark`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen antialiased">
+        <MotionProvider>
+          <a
+            href="#conteudo"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-bg"
+          >
+            Pular para o conteúdo
+          </a>
+          <Header />
+          <main id="conteudo">{children}</main>
+          <Footer />
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}

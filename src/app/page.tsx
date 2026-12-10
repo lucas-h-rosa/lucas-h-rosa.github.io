@@ -1,0 +1,35 @@
+import { Hero } from "@/components/hero";
+import { ProjectsSection } from "@/components/projects-section";
+import { ExperienceSection } from "@/components/experience-section";
+import { SkillsSection } from "@/components/skills-section";
+import { CertificatesSection } from "@/components/certificates-section";
+import { ContactSection } from "@/components/contact-section";
+import { githubUrl, site } from "@/data/site";
+
+// Dados estruturados para buscadores entenderem quem é a pessoa do site.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  email: site.email,
+  address: { "@type": "PostalAddress", addressLocality: "Chapecó", addressRegion: "SC", addressCountry: "BR" },
+  sameAs: [githubUrl, site.linkedin, site.instagram],
+};
+
+export default function Home() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+      <Hero />
+      <ProjectsSection />
+      <ExperienceSection />
+      <SkillsSection />
+      <CertificatesSection />
+      <ContactSection />
+    </>
+  );
+}
