@@ -102,6 +102,10 @@ npm run build
 - **Vercel**: import the repository. Next.js is detected automatically; nothing to configure.
 - **GitHub Pages**: in *Settings → Pages*, choose *GitHub Actions*. The `pages.yml` workflow publishes on every push to `main`. For a project repository, create the `PAGES_BASE_PATH` variable with `/repository-name`.
 
+## License
+
+Licensed under [MIT](LICENSE). Free use, modification and distribution, as long as the copyright notice is kept.
+
 ## Author
 
 **Lucas Hochmann Rosa** — [LinkedIn](https://www.linkedin.com/in/lucas-hochmann-rosa) · [Email](mailto:contato.lucashrosa@gmail.com)
