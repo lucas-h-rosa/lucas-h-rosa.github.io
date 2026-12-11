@@ -13,7 +13,7 @@ export const site = {
   instagram: "https://www.instagram.com/lucas_h_rosa/",
   resume: "/files/Lucas-Hochmann-Rosa-Curriculo.pdf",
   headline:
-    "Construo aplicações web, integrações e automações que funcionam de verdade, e estudo segurança da informação para que continuem assim.",
+    "Construo aplicações web, integrações e automações e almejando a segurança da informação.",
   summary:
     "Desenvolvedor em formação, com experiência prática em sistemas internos, interfaces web, automação de relatórios, APIs REST e bancos de dados. Atuo com programação e CAD em robótica competitiva e busco projetos de desenvolvimento e integração de sistemas, construindo uma trajetória em engenharia de cibersegurança.",
 } as const;
