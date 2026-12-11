@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Award, Briefcase, FolderGit2, Mail, Menu, Cpu, Search, X, type LucideIcon } from "lucide-react";
+import { site } from "@/data/site";
 import { CommandPalette, openPalette } from "./command-palette";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -59,7 +60,10 @@ export function Header() {
           <span className="hex-clip grid size-9 place-items-center bg-surface-2 font-mono text-xs text-accent">
             {">_"}
           </span>
-          <span className="hidden sm:inline">Lucas Hochmann</span>
+          <span className="hidden font-mono text-sm sm:inline">
+            <span className="text-muted">@</span>
+            {site.githubUser}
+          </span>
         </Link>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-1 md:flex">
