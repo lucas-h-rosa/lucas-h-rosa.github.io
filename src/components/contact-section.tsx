@@ -46,7 +46,7 @@ export function ContactSection() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 font-medium text-bg transition hover:brightness-110"
+              className="btn-primary px-5 font-medium"
             >
               <Mail className="size-4" aria-hidden /> {site.email}
             </a>

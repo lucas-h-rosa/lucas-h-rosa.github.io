@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="mt-3 text-muted">Esse endereço não existe ou foi movido. Até o melhor robô se perde às vezes.</p>
       <Link
         href="/"
-        className="mt-8 inline-flex h-11 items-center rounded-xl bg-accent px-5 font-medium text-bg transition hover:brightness-110"
+        className="mt-8 btn-primary px-5 font-medium"
       >
         Voltar ao início
       </Link>

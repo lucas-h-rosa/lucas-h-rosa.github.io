@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, Search, X } from "lucide-react";
+import { Award, Briefcase, FolderGit2, Mail, Menu, Cpu, Search, X, type LucideIcon } from "lucide-react";
 import { CommandPalette, openPalette } from "./command-palette";
 import { ThemeToggle } from "./theme-toggle";
 
-const links = [
-  { id: "projects", href: "/#projects", label: "Projetos" },
-  { id: "experience", href: "/#experience", label: "Trajetória" },
-  { id: "skills", href: "/#skills", label: "Competências" },
-  { id: "certificates", href: "/#certificates", label: "Certificados" },
-  { id: "contact", href: "/#contact", label: "Contato" },
+const links: { id: string; href: string; label: string; icon: LucideIcon }[] = [
+  { id: "projects", href: "/#projects", label: "Projetos", icon: FolderGit2 },
+  { id: "experience", href: "/#experience", label: "Trajetória", icon: Briefcase },
+  { id: "skills", href: "/#skills", label: "Competências", icon: Cpu },
+  { id: "certificates", href: "/#certificates", label: "Certificados", icon: Award },
+  { id: "contact", href: "/#contact", label: "Contato", icon: Mail },
 ];
 
 // Descobre qual seção ocupa a faixa central da tela para destacar o link.
@@ -53,7 +53,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <span className="hex-clip grid size-9 place-items-center bg-surface-2 font-mono text-xs text-accent">
@@ -68,17 +68,12 @@ export function Header() {
               key={link.href}
               href={link.href}
               aria-current={active === link.id ? "location" : undefined}
-              className={`relative rounded-lg px-3 py-2 text-sm transition ${
-                active === link.id ? "text-fg" : "text-muted hover:text-fg"
+              className={`flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition ${
+                active === link.id ? "corners text-fg" : "text-muted hover:text-fg"
               }`}
             >
+              <link.icon className="hidden size-3.5 xl:block" aria-hidden />
               {link.label}
-              <span
-                aria-hidden
-                className={`absolute inset-x-3 -bottom-px h-px bg-accent transition-opacity ${
-                  active === link.id ? "opacity-100" : "opacity-0"
-                }`}
-              />
             </Link>
           ))}
         </nav>

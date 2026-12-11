@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             href={project.demo}
             target="_blank"
             rel="noopener"
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 font-medium text-bg transition hover:brightness-110"
+            className="btn-primary px-5 font-medium"
           >
             Abrir demonstração <ArrowUpRight className="size-4" aria-hidden />
           </a>

@@ -31,9 +31,9 @@ export function ProjectsSection() {
             type="button"
             onClick={() => setFilter(item)}
             aria-pressed={filter === item}
-            className={`rounded-full border px-4 py-1.5 text-sm transition ${
+            className={`border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition ${
               filter === item
-                ? "border-accent bg-accent/10 text-accent"
+                ? "border-fg bg-brand/20 font-semibold text-fg shadow-[2px_2px_0_var(--hard)]"
                 : "border-line text-muted hover:text-fg"
             }`}
           >

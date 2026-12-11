@@ -14,7 +14,7 @@ const headlineWords = ["código", "integrações", "automações", "robôs", "mu
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-bg">
       <div className="aurora" aria-hidden />
       <div className="bg-hex pointer-events-none absolute inset-0" aria-hidden />
       <div className="bg-hex-glow pointer-events-none absolute inset-0" aria-hidden />
@@ -32,8 +32,8 @@ export function Hero() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted">
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-accent" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-yellow opacity-70 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2 rounded-full bg-yellow" />
             </span>
             Aberto a oportunidades e projetos
           </div>
@@ -71,7 +71,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/#projects"
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 font-medium text-bg transition hover:brightness-110"
+              className="btn-primary px-5 font-medium"
             >
               Ver projetos <ArrowRight className="size-4" aria-hidden />
             </Link>

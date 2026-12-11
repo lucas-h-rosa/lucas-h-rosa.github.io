@@ -43,9 +43,9 @@ export function CertificatesSection() {
                 setExpanded(false);
               }}
               aria-pressed={category === item}
-              className={`rounded-full border px-3.5 py-1 text-sm transition ${
+              className={`border px-3.5 py-1 font-mono text-xs uppercase tracking-wider transition ${
                 category === item
-                  ? "border-accent bg-accent/10 text-accent"
+                  ? "border-fg bg-brand/20 font-semibold text-fg shadow-[2px_2px_0_var(--hard)]"
                   : "border-line text-muted hover:text-fg"
               }`}
             >
