@@ -30,6 +30,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const index = projects.findIndex((item) => item.slug === slug);
   const next = projects[(index + 1) % projects.length];
+  const previous = projects[(index - 1 + projects.length) % projects.length];
+  const address = project.demo ? new URL(project.demo).host : project.repo ? `github.com/${site.githubUser}/${project.repo}` : project.slug;
 
   const blocks = [
     { title: "O problema", text: project.problem },
@@ -76,7 +78,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         )}
       </div>
 
-      <ProjectCover project={project} className="group card mt-10 h-64 sm:h-96" />
+      {/* Moldura de janela de navegador: dá contexto de "produto" à captura de tela. */}
+      <figure className="card mt-10 overflow-hidden">
+        <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-2.5">
+          <span className="flex gap-1.5" aria-hidden>
+            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="size-2.5 rounded-full bg-[#febc2e]" />
+            <span className="size-2.5 rounded-full bg-[#28c840]" />
+          </span>
+          <span className="min-w-0 flex-1 truncate rounded-md bg-bg px-3 py-1 text-center font-mono text-[11px] text-muted">
+            {address}
+          </span>
+        </div>
+        <ProjectCover project={project} className="group h-64 sm:h-96" />
+      </figure>
 
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {blocks.map((block) => (
@@ -100,16 +115,25 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </ul>
       </section>
 
-      <Link
-        href={`/projects/${next.slug}/`}
-        className="card card-hover mt-14 flex items-center justify-between p-5"
-      >
-        <span>
-          <span className="block font-mono text-xs uppercase tracking-widest text-muted">Próximo projeto</span>
-          <span className="mt-1 block text-lg font-semibold">{next.name}</span>
-        </span>
-        <ArrowRight className="size-5 text-accent" aria-hidden />
-      </Link>
+      <nav aria-label="Outros projetos" className="mt-14 grid gap-4 sm:grid-cols-2">
+        <Link href={`/projects/${previous.slug}/`} className="card card-hover group flex items-center gap-4 p-5">
+          <ArrowLeft className="size-5 shrink-0 text-accent transition group-hover:-translate-x-0.5" aria-hidden />
+          <span>
+            <span className="block font-mono text-xs uppercase tracking-widest text-muted">Projeto anterior</span>
+            <span className="mt-1 block text-lg font-semibold">{previous.name}</span>
+          </span>
+        </Link>
+        <Link
+          href={`/projects/${next.slug}/`}
+          className="card card-hover group flex items-center justify-between gap-4 p-5 sm:flex-row-reverse sm:text-right"
+        >
+          <ArrowRight className="size-5 shrink-0 text-accent transition group-hover:translate-x-0.5" aria-hidden />
+          <span>
+            <span className="block font-mono text-xs uppercase tracking-widest text-muted">Próximo projeto</span>
+            <span className="mt-1 block text-lg font-semibold">{next.name}</span>
+          </span>
+        </Link>
+      </nav>
     </article>
   );
 }
