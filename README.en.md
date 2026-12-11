@@ -82,9 +82,9 @@ npm install
 
 | Variable | Description | Default |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Public site URL (sitemap, robots and metadata) | `https://example.com` |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL (sitemap, robots and metadata) | `https://lucas-h-rosa.github.io` |
 | `NEXT_PUBLIC_BASE_PATH` | Subpath on project GitHub Pages (e.g. `/portfolio-web`) | empty |
-| `NEXT_PUBLIC_REPO` | Portfolio repository name (shown in the "About" window) | `portfolio-web` |
+| `NEXT_PUBLIC_REPO` | Portfolio repository name (shown in the "About" window) | `lucas-h-rosa.github.io` |
 | `GITHUB_TOKEN` | Optional: raises the GitHub API limit during the build (60 → 5000 req/h) | empty |
 | `PORTFOLIO_REMOTE` | `off` skips GitHub and uses only the local list | on |
 
@@ -107,7 +107,7 @@ npm run build
 ## Deploy
 
 - **Vercel**: import the repository. Next.js is detected automatically; nothing to configure.
-- **GitHub Pages**: in *Settings → Pages*, choose *GitHub Actions*. The `pages.yml` workflow publishes on every push to `main`. For a project repository, create the `PAGES_BASE_PATH` variable with `/repository-name`.
+- **GitHub Pages**: in *Settings → Pages*, choose *GitHub Actions*. The `pages.yml` workflow publishes on every push to `main`. It also rebuilds daily to pick up new GitHub projects. The repository must be named `lucas-h-rosa.github.io`.
 
 ## License
 

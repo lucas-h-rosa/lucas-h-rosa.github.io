@@ -3,6 +3,9 @@ name: Deploy no GitHub Pages
 on:
   push:
     branches: [main]
+  # Reconstrói todo dia para trazer os projetos novos ou alterados no GitHub.
+  schedule:
+    - cron: "0 9 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,12 +27,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Em repositório de projeto (usuario.github.io/repo) defina a variável
-      # PAGES_BASE_PATH como "/repo". Em usuario.github.io ou domínio próprio, deixe vazia.
+      # Site de usuário (lucas-h-rosa.github.io): sem subcaminho. O token só
+      # eleva o limite de requisições da API do GitHub durante o build.
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.PAGES_BASE_PATH }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          NEXT_PUBLIC_SITE_URL: https://lucas-h-rosa.github.io
+          NEXT_PUBLIC_REPO: lucas-h-rosa.github.io
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
