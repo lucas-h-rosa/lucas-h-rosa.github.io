@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { CornerDownLeft, FileText, FolderGit2, Hash, Mail, Moon, Search } from "lucide-react";
 import { githubUrl, site, withBase } from "@/data/site";
@@ -141,7 +142,9 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
     item.run();
   };
 
-  return (
+  // Portal no body: dentro do <header> (backdrop-filter) o `fixed` vira relativo ao
+  // cabeçalho, e o fundo escuro não cobriria a página nem receberia o clique fora.
+  return createPortal(
     <div
       className="fixed inset-0 z-[90] flex items-start justify-center bg-black/55 px-4 pt-[14vh] backdrop-blur-sm"
       onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}
@@ -203,6 +206,7 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
           ))}
         </ul>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
