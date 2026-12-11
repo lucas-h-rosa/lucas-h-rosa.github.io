@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: `${project.name} — ${site.name}`,
+    title: `${site.githubUser}@portfolio: ~/${project.slug}`,
     description: project.tagline,
   };
 }

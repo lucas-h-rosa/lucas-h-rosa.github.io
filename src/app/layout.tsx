@@ -15,7 +15,9 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} — ${site.role}`,
+  // Título da aba no formato de prompt de terminal; o cartão de compartilhamento
+  // (openGraph) mantém o nome e o cargo, que fazem mais sentido fora do navegador.
+  title: `${site.githubUser}@portfolio: ~`,
   description: site.headline,
   openGraph: {
     title: `${site.name} — ${site.role}`,
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f7fb" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };

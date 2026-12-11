@@ -21,12 +21,12 @@ export const education = [
   {
     title: "Técnico em Desenvolvimento de Sistemas",
     organization: "SENAC",
-    period: "2025 – 2026 · em andamento",
+    period: "2025 – 2026 · concluído",
   },
   {
     title: "Ensino Médio STEAM",
     organization: "SESI",
-    period: "2024 – 2026 · em andamento",
+    period: "2024 – 2026 · concluído",
   },
   {
     title: "Assistente Administrativo",

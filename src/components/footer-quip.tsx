@@ -7,9 +7,7 @@ import { useEffect, useState } from "react";
 // não gerar diferença entre o HTML estático e a hidratação.
 const quips = [
   "Feito com Next.js e muito café.",
-  "Cada hexágono no lugar certo, como numa colmeia.",
   "Compilado sem warnings (quase).",
-  "Nenhum robô foi ferido na criação deste site.",
   "git commit -m \"agora vai\"",
   "Testado em produção, aprovado no café.",
 ];

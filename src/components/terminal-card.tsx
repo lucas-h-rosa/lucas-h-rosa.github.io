@@ -68,8 +68,6 @@ export function TerminalCard() {
       toggleTheme();
     } else if (command === "cafe" || command === "café") {
       lines = ["☕ preparando…", "build otimizado com 100% mais cafeína."];
-    } else if (command === "colmeia") {
-      lines = ["⬡⬡⬡  cada célula faz uma coisa só,", " ⬡⬡⬡ e juntas sustentam a colmeia inteira."];
     } else if (command.startsWith("sudo")) {
       lines = ["boa tentativa. aqui quem manda é o café."];
     } else if (command === "ls") {
