@@ -26,6 +26,7 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     // Abrir sempre começa com a busca limpa; o foco vai para o campo em seguida.
@@ -50,6 +51,23 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
       window.removeEventListener(OPEN_PALETTE_EVENT, show);
     };
   }, []);
+
+  // Com a paleta aberta, a página atrás não deve rolar.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  // A navegação por setas precisa manter o item ativo visível na lista.
+  useEffect(() => {
+    listRef.current
+      ?.querySelector<HTMLElement>("[aria-selected='true']")
+      ?.scrollIntoView({ block: "nearest" });
+  }, [active, open]);
 
   const actions = useMemo<Action[]>(() => {
     const go = (hash: string) => () => router.push(`/#${hash}`);
@@ -134,7 +152,7 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
         aria-label="Paleta de comandos"
         className="card w-full max-w-xl overflow-hidden shadow-2xl"
       >
-        <div className="flex items-center gap-3 border-b border-line px-4">
+        <div className="flex items-center gap-3 border-b border-line px-4 transition-colors focus-within:border-[var(--accent)]">
           <Search className="size-4 text-muted" aria-hidden />
           <input
             ref={inputRef}
@@ -156,13 +174,13 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
             }}
             placeholder="Buscar projetos, seções e ações…"
             aria-label="Buscar comandos"
-            className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
+            className="palette-input h-12 flex-1 bg-transparent text-sm placeholder:text-muted"
           />
           <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted">
             ESC
           </kbd>
         </div>
-        <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
+        <ul ref={listRef} className="max-h-80 overflow-y-auto overscroll-contain p-2" role="listbox">
           {results.length === 0 && (
             <li className="px-3 py-6 text-center text-sm text-muted">Nada encontrado.</li>
           )}

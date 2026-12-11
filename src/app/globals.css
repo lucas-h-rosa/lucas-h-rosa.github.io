@@ -86,6 +86,44 @@ body {
   border-radius: 6px;
 }
 
+/* O campo da paleta de comandos destaca o contêiner inteiro (focus-within);
+   o contorno global aqui desenharia um retângulo extra dentro dele. */
+.palette-input:focus-visible {
+  outline: none;
+  border-radius: 0;
+}
+
+/* Barra de rolagem no estilo blueprint: trilho fino com linha lateral e
+   polegar ciano de cantos retos. Chrome/Edge/Safari usam os pseudo-elementos;
+   o Firefox cai no scrollbar-color. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+  border-left: 1px solid var(--line);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-2);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: var(--surface-2);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand) var(--surface-2);
+  }
+}
+
 /* Hexágonos soltos (HexScatter): flutuam devagar e alguns "acendem". */
 .hex-float {
   animation: hex-float 16s ease-in-out infinite alternate;
