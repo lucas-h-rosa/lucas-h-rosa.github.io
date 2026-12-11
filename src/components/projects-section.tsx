@@ -4,14 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { projectGroups, projects, type ProjectGroup } from "@/data/projects";
+import { projectGroups, type Project, type ProjectGroup } from "@/data/projects";
 import { ProjectCover } from "./project-cover";
 import { SectionHeading } from "./section-heading";
 
 type Filter = "Todos" | ProjectGroup;
 const filters: Filter[] = ["Todos", ...projectGroups];
 
-export function ProjectsSection() {
+export function ProjectsSection({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("Todos");
   const visible = projects.filter((project) => filter === "Todos" || project.group === filter);
 

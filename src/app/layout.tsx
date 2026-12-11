@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { getProjects } from "@/data/github-projects";
 import { site } from "@/data/site";
 import { Header } from "@/components/header";
 import { CodeRain } from "@/components/code-rain";
@@ -38,7 +39,8 @@ export const viewport: Viewport = {
 // O padrão é escuro; só vira claro se o visitante escolheu isso antes.
 const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t!=="light")}catch(e){document.documentElement.classList.add("dark")}`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const projects = await getProjects();
   return (
     <html
       lang="pt-BR"
@@ -59,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CodeRain />
           <ScrollProgress />
           <SpotlightEffect />
-          <Header />
+          <Header projects={projects.map(({ slug, name }) => ({ slug, name }))} />
           <main id="conteudo" className="relative">
             <HexScatter />
             {children}

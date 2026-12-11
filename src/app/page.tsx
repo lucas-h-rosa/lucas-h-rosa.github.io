@@ -6,6 +6,7 @@ import { SkillsSection } from "@/components/skills-section";
 import { CertificatesSection } from "@/components/certificates-section";
 import { ContactSection } from "@/components/contact-section";
 import { getGitHubProfile } from "@/data/github";
+import { getProjects } from "@/data/github-projects";
 import { githubUrl, site } from "@/data/site";
 
 // Dados estruturados para buscadores entenderem quem é a pessoa do site.
@@ -20,19 +21,19 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const { avatarUrl } = await getGitHubProfile();
+  const [{ avatarUrl }, projects] = await Promise.all([getGitHubProfile(), getProjects()]);
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <Hero avatarUrl={avatarUrl} />
-      <AboutSection />
+      <Hero avatarUrl={avatarUrl} projectSlugs={projects.map((project) => project.slug)} />
+      <AboutSection projectCount={projects.length} />
       <ExperienceSection />
       <SkillsSection />
       <CertificatesSection />
-      <ProjectsSection />
+      <ProjectsSection projects={projects} />
       <ContactSection />
     </>
   );

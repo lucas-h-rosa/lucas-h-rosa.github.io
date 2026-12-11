@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/data/github-projects";
 import { site } from "@/data/site";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projects = await getProjects();
   const base = site.url.replace(/\/$/, "");
   return [
     { url: `${base}/` },

@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { projects } from "@/data/projects";
 import { skills } from "@/data/profile";
 import { githubUrl, site, withBase } from "@/data/site";
 import { toggleTheme } from "./theme-toggle";
@@ -21,7 +20,7 @@ const sections: Record<string, string> = {
   contato: "contact",
 };
 
-export function TerminalCard() {
+export function TerminalCard({ projectSlugs }: { projectSlugs: string[] }) {
   const router = useRouter();
   const [history, setHistory] = useState<Entry[]>(initial);
   const [value, setValue] = useState("");
@@ -71,7 +70,7 @@ export function TerminalCard() {
     } else if (command.startsWith("sudo")) {
       lines = ["boa tentativa. aqui quem manda é o café."];
     } else if (command === "ls") {
-      lines = projects.map((project) => project.slug);
+      lines = projectSlugs;
     } else {
       lines = [`comando não encontrado: ${raw.trim().slice(0, 40)}`, "digite help para ver os comandos."];
     }

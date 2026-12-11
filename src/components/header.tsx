@@ -40,7 +40,7 @@ function useActiveSection() {
   return active;
 }
 
-export function Header() {
+export function Header({ projects }: { projects: { slug: string; name: string }[] }) {
   const [open, setOpen] = useState(false);
   const active = useActiveSection();
 
@@ -139,7 +139,7 @@ export function Header() {
           </ul>
         </nav>
       )}
-      <CommandPalette />
+      <CommandPalette projects={projects} />
     </header>
   );
 }

@@ -3,18 +3,12 @@
 import { useState } from "react";
 import { ArrowUpRight, FileText, Folder } from "lucide-react";
 import { certificates, education, languages, skills } from "@/data/profile";
-import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { CountUp } from "./count-up";
 import { Reveal } from "./reveal";
 
 const technologies = new Set(Object.values(skills).flat()).size;
 
-const numbers = [
-  { value: projects.length, label: "projetos" },
-  { value: certificates.length, label: "certificados" },
-  { value: technologies, label: "tecnologias" },
-];
 
 type FileId = "bio" | "formacao" | "localizacao";
 
@@ -84,7 +78,12 @@ function FileContent({ file }: { file: FileId }) {
   );
 }
 
-export function AboutSection() {
+export function AboutSection({ projectCount }: { projectCount: number }) {
+  const numbers = [
+    { value: projectCount, label: "projetos" },
+    { value: certificates.length, label: "certificados" },
+    { value: technologies, label: "tecnologias" },
+  ];
   const [file, setFile] = useState<FileId>("bio");
   const current = files.find((item) => item.id === file)!;
   // Caminho no formato USUÁRIO/REPOSITÓRIO/dist/<pasta>/<arquivo>, montado com os dados do site.

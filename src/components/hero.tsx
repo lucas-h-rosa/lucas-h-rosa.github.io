@@ -13,7 +13,7 @@ import { skills } from "@/data/profile";
 const marqueeItems = Object.values(skills).flat();
 const headlineWords = ["código", "integrações", "automações", "robôs", "muito café"] as const;
 
-export function Hero({ avatarUrl }: { avatarUrl: string | null }) {
+export function Hero({ avatarUrl, projectSlugs }: { avatarUrl: string | null; projectSlugs: string[] }) {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <StatusStrip />
@@ -113,7 +113,7 @@ export function Hero({ avatarUrl }: { avatarUrl: string | null }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          <TerminalCard />
+          <TerminalCard projectSlugs={projectSlugs} />
         </motion.div>
       </div>
 

@@ -25,7 +25,9 @@ export const projectGroups: ProjectGroup[] = [
   "Desktop",
 ];
 
-export const projects: Project[] = [
+// Lista local: serve de reserva quando o GitHub não responde e para projetos
+// ainda sem repositório publicado. A lista final vem de getProjects().
+export const localProjects: Project[] = [
   {
     slug: "ftc-buzz-simulator",
     image: "/projects/ftc-buzz-simulator.webp",
@@ -203,6 +205,3 @@ export const projects: Project[] = [
   },
 ];
 
-export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
-}

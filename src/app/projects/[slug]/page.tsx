@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { getProject, projects } from "@/data/projects";
+import { getProjects } from "@/data/github-projects";
 import { repoUrl, site } from "@/data/site";
 import { GithubIcon } from "@/components/icons";
 import { ProjectCover } from "@/components/project-cover";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projects = await getProjects();
   return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const projects = await getProjects();
+  const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
   return {
     title: `${site.githubUser}@portfolio: ~/${project.slug}`,
@@ -25,7 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const projects = await getProjects();
+  const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
 
   const index = projects.findIndex((item) => item.slug === slug);
@@ -37,7 +40,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     { title: "O problema", text: project.problem },
     { title: "A solução", text: project.solution },
     { title: "Detalhes", text: project.detail },
-  ];
+  ].filter((block) => block.text);
 
   return (
     <article className="mx-auto max-w-4xl px-5 py-12">

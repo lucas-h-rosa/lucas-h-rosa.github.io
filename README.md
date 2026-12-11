@@ -84,6 +84,30 @@ npm install
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | URL pública do site (sitemap, robots e metadados) | `https://example.com` |
 | `NEXT_PUBLIC_BASE_PATH` | Subcaminho no GitHub Pages de projeto (ex.: `/portfolio-web`) | vazio |
+| `NEXT_PUBLIC_REPO` | Nome do repositório do portfólio (exibido na janela "Sobre") | `portfolio-web` |
+| `GITHUB_TOKEN` | Opcional: eleva o limite da API do GitHub no build (60 → 5000 req/h) | vazio |
+| `PORTFOLIO_REMOTE` | `off` ignora o GitHub e usa só a lista local | ativo |
+
+## Integração com o GitHub
+
+A lista de projetos é montada **no build** a partir dos repositórios públicos de `githubUser` (em `src/data/site.ts`). Um repositório entra no portfólio quando tem um `portfolio.json` na raiz (esquema em [`docs/portfolio.schema.json`](docs/portfolio.schema.json)):
+
+```json
+{
+  "name": "Garden Monitor Web",
+  "group": "Robótica e IoT",
+  "tagline": "Monitoramento de horta com ESP8266 e interface web.",
+  "problem": "...",
+  "solution": "...",
+  "detail": "...",
+  "stack": ["Next.js", "PostgreSQL", "ESP8266"],
+  "order": 1,
+  "image": "docs/cover.webp",
+  "imageAlt": "Painel do projeto."
+}
+```
+
+O que não estiver no arquivo é completado pelo repositório: `tagline` ← descrição, `demo` ← campo *Website*, `stack` ← tópicos e a capa ← primeira imagem do `README.md`. Se a API do GitHub falhar, vale a lista local de `src/data/projects.ts`. Como o site é estático, **mudanças nos repositórios só aparecem após um novo build**; um agendamento diário no GitHub Actions resolve isso.
 
 ## Execução
 

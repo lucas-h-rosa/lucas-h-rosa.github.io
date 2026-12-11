@@ -14,7 +14,7 @@ export function ProjectCover({ project, className = "" }: { project: Project; cl
       <div className={`overflow-hidden bg-surface-2 ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={withBase(project.image)}
+          src={/^https?:\/\//.test(project.image) ? project.image : withBase(project.image)}
           alt={project.imageAlt ?? ""}
           loading="lazy"
           className="size-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"

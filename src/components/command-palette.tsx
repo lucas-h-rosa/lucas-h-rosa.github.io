@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CornerDownLeft, FileText, FolderGit2, Hash, Mail, Moon, Search } from "lucide-react";
-import { projects } from "@/data/projects";
 import { githubUrl, site, withBase } from "@/data/site";
 import { toggleTheme } from "./theme-toggle";
 
@@ -21,7 +20,7 @@ export function openPalette() {
   window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
 }
 
-export function CommandPalette() {
+export function CommandPalette({ projects }: { projects: { slug: string; name: string }[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -108,7 +107,7 @@ export function CommandPalette() {
     ];
 
     return [...sections, ...projectActions, ...utilities];
-  }, [router]);
+  }, [router, projects]);
 
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();

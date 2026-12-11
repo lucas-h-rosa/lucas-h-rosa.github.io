@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/lucas-h-rosa/portfolio-web/main/docs/portfolio.schema.json",
+  "title": "portfolio.json",
+  "description": "Metadados de um repositório para o portfólio. O arquivo fica na raiz do repositório.",
+  "type": "object",
+  "required": ["name", "group"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "slug": { "type": "string", "description": "Endereço da página do projeto. Padrão: nome do repositório." },
+    "name": { "type": "string", "description": "Nome exibido." },
+    "group": { "enum": ["Web", "Integração", "Robótica e IoT", "IA", "Desktop"] },
+    "tagline": { "type": "string", "description": "Resumo de uma linha. Padrão: descrição do repositório." },
+    "problem": { "type": "string", "description": "Qual problema o projeto resolve." },
+    "solution": { "type": "string", "description": "Como o problema foi resolvido." },
+    "detail": { "type": "string", "description": "Escolhas técnicas e detalhes." },
+    "stack": { "type": "array", "items": { "type": "string" }, "description": "Tecnologias. Padrão: tópicos do repositório." },
+    "demo": { "type": "string", "format": "uri", "description": "Endereço da demonstração. Padrão: campo Website do repositório." },
+    "status": { "type": "string", "description": "Ex.: Versão de testes, Em desenvolvimento." },
+    "featured": { "type": "boolean" },
+    "order": { "type": "number", "description": "Posição na lista (menor aparece antes)." },
+    "image": { "type": "string", "description": "Caminho da capa no repositório. Padrão: primeira imagem do README." },
+    "imageAlt": { "type": "string", "description": "Texto alternativo da capa." }
+  },
+  "additionalProperties": false
+}
