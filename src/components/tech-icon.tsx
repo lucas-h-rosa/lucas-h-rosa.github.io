@@ -1,6 +1,7 @@
 import {
   siArduino,
   siClaude,
+  siClaudecode,
   siCss,
   siDocker,
   siEspressif,
@@ -8,6 +9,7 @@ import {
   siFlask,
   siGit,
   siGithub,
+  siGithubcopilot,
   siHtml5,
   siJavascript,
   siMysql,
@@ -48,6 +50,8 @@ const brands: Record<string, SimpleIcon> = {
   ESP8266: siEspressif,
   Arduino: siArduino,
   Claude: siClaude,
+  "Claude Code": siClaudecode,
+  "GitHub Copilot": siGithubcopilot,
 };
 
 const generic: Record<string, LucideIcon> = {
