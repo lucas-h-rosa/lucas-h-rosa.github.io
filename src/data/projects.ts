@@ -172,6 +172,8 @@ export const projects: Project[] = [
   },
   {
     slug: "auction-house-desktop",
+    image: "/projects/auction-house-desktop.webp",
+    imageAlt: "Telas de cadastro de produto e de lista de produtos da Casa de Leilões, em Java Swing.",
     name: "Casa de Leilões",
     group: "Desktop",
     tagline:
