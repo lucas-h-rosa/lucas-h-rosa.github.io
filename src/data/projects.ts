@@ -45,6 +45,8 @@ export const projects: Project[] = [
   },
   {
     slug: "garden-monitor-web",
+    image: "/projects/garden-monitor.webp",
+    imageAlt: "Painel do Garden Monitor Web com as plantas monitoradas, umidade do solo, pH e alertas.",
     name: "Garden Monitor Web",
     group: "Robótica e IoT",
     tagline:
@@ -62,6 +64,8 @@ export const projects: Project[] = [
   },
   {
     slug: "pac-checklist-web",
+    image: "/projects/pac-checklist.webp",
+    imageAlt: "Tela inicial do PAC Checklist Web com os atalhos para itens, checklists e checklists disponíveis.",
     name: "PAC Checklist Web",
     group: "Web",
     tagline:
