@@ -1,5 +1,6 @@
 import {
   siArduino,
+  siClaude,
   siCss,
   siDocker,
   siEspressif,
@@ -21,7 +22,7 @@ import {
   siVuedotjs,
   type SimpleIcon,
 } from "simple-icons";
-import { Box, Braces, Cable, Database, Webhook, type LucideIcon } from "lucide-react";
+import { Box, Braces, Cable, Database, Sparkles, Webhook, type LucideIcon } from "lucide-react";
 
 // Logos de marca vêm do simple-icons; o que não é uma marca (SQL, REST, CAD...)
 // usa um ícone genérico, e o que não tem nenhum dos dois cai no monograma.
@@ -46,6 +47,7 @@ const brands: Record<string, SimpleIcon> = {
   Docker: siDocker,
   ESP8266: siEspressif,
   Arduino: siArduino,
+  Claude: siClaude,
 };
 
 const generic: Record<string, LucideIcon> = {
@@ -54,6 +56,8 @@ const generic: Record<string, LucideIcon> = {
   Webhooks: Webhook,
   WebSocket: Cable,
   CAD: Box,
+  // O simple-icons não traz o logo da OpenAI, então vai um ícone genérico.
+  ChatGPT: Sparkles,
 };
 
 // Marcas muito escuras ou muito claras somem em um dos temas; nelas usamos a

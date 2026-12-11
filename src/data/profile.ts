@@ -39,7 +39,8 @@ export const skills: Record<string, string[]> = {
   "Front-end": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue"],
   "Back-end": ["Java", "Spring Boot", "Python", "Flask", "FastAPI", "Node.js"],
   "Dados e integrações": ["SQL", "PostgreSQL", "MySQL", "APIs REST", "Webhooks", "WebSocket"],
-  "Ferramentas e robótica": ["Git", "GitHub", "Docker", "ESP8266", "Arduino", "CAD"],
+  Ferramentas: ["Git", "GitHub", "Docker", "ESP8266", "Arduino", "CAD"],
+  "IA e agentes": ["Claude", "ChatGPT"],
 };
 
 export const languages = [
