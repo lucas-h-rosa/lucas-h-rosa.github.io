@@ -204,7 +204,6 @@ export const localProjects: Project[] = [
       "Site estático com HTML, SCSS e JavaScript, organizado por seções e dados JSON.",
     detail: "Contador, navegação por capítulos e animações de abertura.",
     stack: ["HTML", "SCSS", "JavaScript"],
-    repo: "romantic-experience-web",
   },
 ];
 
