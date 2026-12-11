@@ -90,7 +90,7 @@ export function TerminalCard() {
         <span className="size-2.5 rounded-full bg-[#ff5f57]" aria-hidden />
         <span className="size-2.5 rounded-full bg-[#febc2e]" aria-hidden />
         <span className="size-2.5 rounded-full bg-[#28c840]" aria-hidden />
-        <span className="ml-3 font-mono text-xs text-muted">lucas@portfolio: ~</span>
+        <span className="ml-3 font-mono text-xs text-muted">{`${site.githubUser}@portfolio: ~`}</span>
       </div>
 
       <div

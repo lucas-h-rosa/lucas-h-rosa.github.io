@@ -5,6 +5,7 @@ import { ExperienceSection } from "@/components/experience-section";
 import { SkillsSection } from "@/components/skills-section";
 import { CertificatesSection } from "@/components/certificates-section";
 import { ContactSection } from "@/components/contact-section";
+import { getGitHubProfile } from "@/data/github";
 import { githubUrl, site } from "@/data/site";
 
 // Dados estruturados para buscadores entenderem quem é a pessoa do site.
@@ -18,14 +19,15 @@ const personJsonLd = {
   sameAs: [githubUrl, site.linkedin, site.instagram],
 };
 
-export default function Home() {
+export default async function Home() {
+  const { avatarUrl } = await getGitHubProfile();
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <Hero />
+      <Hero avatarUrl={avatarUrl} />
       <AboutSection />
       <ExperienceSection />
       <SkillsSection />

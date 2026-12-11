@@ -56,13 +56,20 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+        <Link href="/" className="group relative flex items-center gap-2 font-semibold tracking-tight" aria-label={`${site.name} — início`}>
           <span className="hex-clip grid size-9 place-items-center bg-surface-2 font-mono text-xs text-accent">
             {">_"}
           </span>
           <span className="hidden font-mono text-sm sm:inline">
             <span className="text-muted">@</span>
             {site.githubUser}
+          </span>
+          <span
+            role="tooltip"
+            className="pointer-events-none absolute left-0 top-full z-10 mt-2 hidden whitespace-nowrap border border-fg bg-surface px-3 py-2 font-mono text-[11px] font-normal tracking-normal opacity-0 shadow-[3px_3px_0_var(--hard)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+          >
+            <span className="block font-semibold">{site.name}</span>
+            <span className="block text-muted">{site.role}</span>
           </span>
         </Link>
 

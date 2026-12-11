@@ -13,7 +13,7 @@ import { skills } from "@/data/profile";
 const marqueeItems = Object.values(skills).flat();
 const headlineWords = ["código", "integrações", "automações", "robôs", "muito café"] as const;
 
-export function Hero() {
+export function Hero({ avatarUrl }: { avatarUrl: string | null }) {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <StatusStrip />
@@ -41,8 +41,12 @@ export function Hero() {
           <div className="mt-6 flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={withBase("/profile.jpg")}
-              alt={`Foto de ${site.name}`}
+              src={avatarUrl ?? withBase("/profile.jpg")}
+              onError={(event) => {
+                const fallback = withBase("/profile.jpg");
+                if (!event.currentTarget.src.endsWith(fallback)) event.currentTarget.src = fallback;
+              }}
+              alt={`Foto de perfil de ${site.name} no GitHub`}
               width={64}
               height={64}
               className="size-16 rounded-2xl border border-line object-cover"
