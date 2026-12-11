@@ -192,6 +192,8 @@ export const localProjects: Project[] = [
   },
   {
     slug: "romantic-experience-web",
+    image: "/projects/romantic-experience-web.webp",
+    imageAlt: "Tela de abertura da experiência romântica, com uma frase e o botão Começar sobre fundo escuro.",
     name: "Romantic Experience",
     group: "Web",
     tagline:
