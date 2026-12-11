@@ -85,6 +85,8 @@ export const projects: Project[] = [
   },
   {
     slug: "intelbras-lpr-webhook",
+    image: "/projects/intelbras-lpr-webhook.webp",
+    imageAlt: "Terminal com o banner do Intelbras LPR Webhook, a configuração inicial e as URLs do dashboard, da API e dos webhooks.",
     name: "Intelbras LPR Webhook",
     group: "Integração",
     tagline:
