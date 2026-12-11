@@ -187,6 +187,7 @@ export const localProjects: Project[] = [
     detail:
       "Cadastro, listagem, marcação de vendidos e tela dedicada aos produtos vendidos.",
     stack: ["Java", "Swing", "MySQL"],
+    repo: "auction-house-desktop",
     status: "Em desenvolvimento",
   },
   {
