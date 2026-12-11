@@ -5,6 +5,8 @@ import { site } from "@/data/site";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
+import { ScrollProgress } from "@/components/scroll-progress";
+import { SpotlightEffect } from "@/components/spotlight-effect";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -50,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Pular para o conteúdo
           </a>
+          <ScrollProgress />
+          <SpotlightEffect />
           <Header />
           <main id="conteudo">{children}</main>
           <Footer />
