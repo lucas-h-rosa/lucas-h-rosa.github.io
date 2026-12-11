@@ -119,13 +119,12 @@ npm install
 | `NEXT_PUBLIC_BASE_PATH` | Subpath on project GitHub Pages (e.g. `/portfolio-web`) | empty |
 | `NEXT_PUBLIC_REPO` | Portfolio repository name (shown in the "About" window) | `lucas-h-rosa.github.io` |
 | `GITHUB_TOKEN` | Optional: raises the GitHub API limit during the build (60 → 5000 req/h) | empty |
-| `PORTFOLIO_REMOTE` | `off` skips GitHub and uses only the local list | on |
 
 ---
 
 ## 🐙 GitHub Integration
 
-The project list is built **at build time** from the public repositories of `githubUser` (in `src/data/site.ts`). A repository joins the portfolio when it has a `portfolio.json` at its root (schema in [`docs/portfolio.schema.json`](docs/portfolio.schema.json)). Anything missing from the file is filled in from the repository: `tagline` ← description, `demo` ← *Website* field, `stack` ← topics and the cover ← first image of `README.md`. If the GitHub API fails, the local list in `src/data/projects.ts` is used. Because the site is static, **repository changes only show up after a new build**; a daily GitHub Actions schedule solves that.
+The project list is built **at build time** from the public repositories of `githubUser` (in `src/data/site.ts`). A repository joins the portfolio when it has a `portfolio.json` at its root (schema in [`docs/portfolio.schema.json`](docs/portfolio.schema.json)). Anything missing from the file is filled in from the repository: `tagline` ← description, `demo` ← *Website* field, `stack` ← topics and the cover ← first image of `README.md`. There is no local list: only public repositories with a `portfolio.json` appear, and if the GitHub API fails the build stops. Because the site is static, **repository changes only show up after a new build**; a daily GitHub Actions schedule solves that.
 
 ---
 

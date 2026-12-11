@@ -119,7 +119,6 @@ npm install
 | `NEXT_PUBLIC_BASE_PATH` | Subcaminho no GitHub Pages de projeto (ex.: `/portfolio-web`) | vazio |
 | `NEXT_PUBLIC_REPO` | Nome do repositório do portfólio (exibido na janela "Sobre") | `lucas-h-rosa.github.io` |
 | `GITHUB_TOKEN` | Opcional: eleva o limite da API do GitHub no build (60 → 5000 req/h) | vazio |
-| `PORTFOLIO_REMOTE` | `off` ignora o GitHub e usa só a lista local | ativo |
 
 ---
 
@@ -142,7 +141,7 @@ A lista de projetos é montada **no build** a partir dos repositórios públicos
 }
 ```
 
-O que não estiver no arquivo é completado pelo repositório: `tagline` ← descrição, `demo` ← campo *Website*, `stack` ← tópicos e a capa ← primeira imagem do `README.md`. Se a API do GitHub falhar, vale a lista local de `src/data/projects.ts`. Como o site é estático, **mudanças nos repositórios só aparecem após um novo build**; um agendamento diário no GitHub Actions resolve isso.
+O que não estiver no arquivo é completado pelo repositório: `tagline` ← descrição, `demo` ← campo *Website*, `stack` ← tópicos e a capa ← primeira imagem do `README.md`. Não existe lista local: só aparecem os repositórios públicos com `portfolio.json`, e se a API do GitHub falhar o build é interrompido. Como o site é estático, **mudanças nos repositórios só aparecem após um novo build**; um agendamento diário no GitHub Actions resolve isso.
 
 ---
 
