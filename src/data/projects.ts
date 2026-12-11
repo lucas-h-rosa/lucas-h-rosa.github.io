@@ -28,6 +28,8 @@ export const projectGroups: ProjectGroup[] = [
 export const projects: Project[] = [
   {
     slug: "ftc-buzz-simulator",
+    image: "/projects/ftc-buzz-simulator.webp",
+    imageAlt: "Página inicial do Buzz Simulator com a arena 3D da temporada BIOBUZZ e os robôs em campo.",
     name: "Buzz Simulator",
     group: "Robótica e IoT",
     tagline:
@@ -117,6 +119,8 @@ export const projects: Project[] = [
   },
   {
     slug: "whatsapp-web-api",
+    image: "/projects/whatsapp-web-api.webp",
+    imageAlt: "Painel da WhatsApp API com formulário de envio de mensagem e cartão de status da conexão.",
     name: "WhatsApp API",
     group: "Integração",
     tagline:
@@ -150,6 +154,8 @@ export const projects: Project[] = [
   },
   {
     slug: "youtube-transcriber-web",
+    image: "/projects/youtube-transcriber.webp",
+    imageAlt: "Tela do YouTube Transcriber com seleção de ação, campo de URLs e painel de resultado.",
     name: "YouTube Transcriber",
     group: "IA",
     tagline: "Transcrição local de áudio com exportação em texto e Markdown.",
