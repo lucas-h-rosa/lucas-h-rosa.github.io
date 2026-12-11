@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = site.url.replace(/\/$/, "");
   return [
     { url: `${base}/` },
+    { url: `${base}/curriculo/` },
     ...projects.map((project) => ({ url: `${base}/projects/${project.slug}/` })),
   ];
 }

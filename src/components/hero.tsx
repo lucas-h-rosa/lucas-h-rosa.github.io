@@ -79,14 +79,12 @@ export function Hero({ avatarUrl, projectSlugs }: { avatarUrl: string | null; pr
             >
               Ver projetos <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <a
-              href={withBase(site.resume)}
-              target="_blank"
-              rel="noopener"
+            <Link
+              href="/curriculo/"
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface px-5 font-medium transition hover:border-accent"
             >
               <FileText className="size-4" aria-hidden /> Currículo
-            </a>
+            </Link>
             <a
               href={githubUrl}
               target="_blank"

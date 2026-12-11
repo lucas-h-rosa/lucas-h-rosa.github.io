@@ -1,24 +1,10 @@
-"use client";
-
-import { useState } from "react";
-import { Check, Copy, Mail } from "lucide-react";
+import Link from "next/link";
+import { FileText, Mail } from "lucide-react";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "./icons";
 import { githubUrl, site } from "@/data/site";
 import { Reveal } from "./reveal";
 
 export function ContactSection() {
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(site.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Sem permissão de área de transferência: o e-mail continua visível e clicável.
-    }
-  };
-
   const links = [
     { href: githubUrl, label: "GitHub", icon: <GithubIcon className="size-4" /> },
     { href: site.linkedin, label: "LinkedIn", icon: <LinkedinIcon className="size-4" /> },
@@ -50,14 +36,12 @@ export function ContactSection() {
             >
               <Mail className="size-4" aria-hidden /> {site.email}
             </a>
-            <button
-              type="button"
-              onClick={copyEmail}
+            <Link
+              href="/curriculo/"
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-medium transition hover:border-accent"
             >
-              {copied ? <Check className="size-4 text-accent" aria-hidden /> : <Copy className="size-4" aria-hidden />}
-              {copied ? "Copiado!" : "Copiar e-mail"}
-            </button>
+              <FileText className="size-4" aria-hidden /> Ver currículo
+            </Link>
           </div>
 
           <ul className="mt-6 flex flex-wrap gap-3">

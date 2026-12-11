@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { CornerDownLeft, FileText, FolderGit2, Hash, Mail, Moon, Search } from "lucide-react";
-import { githubUrl, site, withBase } from "@/data/site";
+import { githubUrl, site } from "@/data/site";
 import { toggleTheme } from "./theme-toggle";
 
 type Action = {
@@ -112,9 +112,9 @@ export function CommandPalette({ projects }: { projects: { slug: string; name: s
       {
         id: "resume",
         label: "Abrir currículo",
-        hint: "PDF",
+        hint: "Ver e salvar em PDF",
         icon: <FileText className="size-4" aria-hidden />,
-        run: () => window.open(withBase(site.resume), "_blank", "noopener"),
+        run: () => router.push("/curriculo/"),
       },
       {
         id: "github",

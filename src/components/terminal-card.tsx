@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { skills } from "@/data/profile";
-import { githubUrl, site, withBase } from "@/data/site";
+import { githubUrl, site } from "@/data/site";
 import { toggleTheme } from "./theme-toggle";
 
 type Entry = { command: string; lines: string[] };
@@ -43,7 +43,7 @@ export function TerminalCard({ projectSlugs }: { projectSlugs: string[] }) {
         "certificados  cursos e conquistas",
         "contato       falar comigo",
         "stack         listar tecnologias",
-        "curriculo     abrir o currículo em PDF",
+        "curriculo     abrir o currículo",
         "github        abrir meu GitHub",
         "tema          alternar claro/escuro",
         "cafe          (experimente)",
@@ -57,8 +57,8 @@ export function TerminalCard({ projectSlugs }: { projectSlugs: string[] }) {
     } else if (command === "stack") {
       lines = Object.entries(skills).map(([group, items]) => `${group}: ${items.join(", ")}`);
     } else if (command === "curriculo") {
-      lines = ["abrindo o PDF…"];
-      window.open(withBase(site.resume), "_blank", "noopener");
+      lines = ["abrindo o currículo…"];
+      router.push("/curriculo/");
     } else if (command === "github") {
       lines = [githubUrl];
       window.open(githubUrl, "_blank", "noopener");

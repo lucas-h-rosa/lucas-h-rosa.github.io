@@ -11,7 +11,6 @@ export const site = {
   repo: process.env.NEXT_PUBLIC_REPO ?? "lucas-h-rosa.github.io",
   linkedin: "https://www.linkedin.com/in/lucas-hochmann-rosa",
   instagram: "https://www.instagram.com/lucas_h_rosa/",
-  resume: "/files/Lucas-Hochmann-Rosa-Curriculo.pdf",
   headline:
     "Construo aplicações web, integrações e automações e almejando a segurança da informação.",
   summary:
