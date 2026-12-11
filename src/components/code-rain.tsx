@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 // de caracteres que caem, se renovam e somem. Desenhada num único canvas fixo,
 // com poucas colunas ativas e taxa limitada para não pesar.
 const CELL = 18;
-const FPS = 22;
+const FPS = 26;
 const glyphs = "01{}[]()<>=;:+-*/&|!?#$%@abcdef0123456789".split("");
 const words = ["const", "async", "await", "fetch", "0x1F", "=>", "git", "npm", "sudo", "ssh", "null", "true"];
 
@@ -15,7 +15,7 @@ type Column = { head: number; speed: number; length: number; chars: string[]; ac
 const pick = () => glyphs[Math.floor(Math.random() * glyphs.length)];
 
 function makeColumn(rows: number, initial: boolean): Column {
-  const length = 8 + Math.floor(Math.random() * 16);
+  const length = 12 + Math.floor(Math.random() * 20);
   const chars = Array.from({ length }, pick);
   // Algumas colunas carregam uma palavra de código em vez de caracteres soltos.
   if (Math.random() < 0.25) {
@@ -26,10 +26,10 @@ function makeColumn(rows: number, initial: boolean): Column {
   }
   return {
     head: initial ? Math.random() * rows : -Math.random() * rows * 0.8,
-    speed: 0.12 + Math.random() * 0.35,
+    speed: 0.16 + Math.random() * 0.45,
     length,
     chars,
-    active: Math.random() < 0.38,
+    active: Math.random() < 0.6,
   };
 }
 
@@ -79,12 +79,12 @@ export function CodeRain() {
 
       columns.forEach((column, x) => {
         if (!column.active) {
-          if (Math.random() < 0.0015) column.active = true;
+          if (Math.random() < 0.004) column.active = true;
           return;
         }
         column.head += column.speed;
         if (column.head - column.length > rows) {
-          Object.assign(column, makeColumn(rows, false), { active: Math.random() < 0.8 });
+          Object.assign(column, makeColumn(rows, false), { active: Math.random() < 0.9 });
           return;
         }
         for (let i = 0; i < column.length; i++) {
@@ -92,7 +92,7 @@ export function CodeRain() {
           if (y < -CELL || y > height) continue;
           // As letras do rastro trocam sozinhas: o código "se alterna".
           if (Math.random() < 0.02) column.chars[i] = pick();
-          ctx.globalAlpha = i === 0 ? 1 : Math.pow(1 - i / column.length, 1.6) * 0.7;
+          ctx.globalAlpha = i === 0 ? 1 : Math.pow(1 - i / column.length, 1.3) * 0.85;
           ctx.fillText(column.chars[i], x * CELL, y);
         }
       });
