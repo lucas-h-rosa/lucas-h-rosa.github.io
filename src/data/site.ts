@@ -7,6 +7,8 @@ export const site = {
   email: "contato.lucashrosa@gmail.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
   githubUser: "lucas-h-rosa",
+  // Nome do repositório do portfólio; aparece no caminho da janela "Sobre".
+  repo: process.env.NEXT_PUBLIC_REPO ?? "portfolio-web",
   linkedin: "https://www.linkedin.com/in/lucas-hochmann-rosa",
   instagram: "https://www.instagram.com/lucas_h_rosa/",
   resume: "/files/Lucas-Hochmann-Rosa-Curriculo.pdf",

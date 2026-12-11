@@ -11,7 +11,6 @@ type Entry = { command: string; lines: string[] };
 
 const initial: Entry[] = [
   { command: "whoami", lines: [`${site.name}`, `${site.role} · ${site.location}`] },
-  { command: "echo $MOTTO", lines: ["conectar sistemas e pessoas, uma colmeia de cada vez"] },
 ];
 
 const sections: Record<string, string> = {

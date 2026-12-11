@@ -7,10 +7,10 @@ import { CommandPalette, openPalette } from "./command-palette";
 import { ThemeToggle } from "./theme-toggle";
 
 const links: { id: string; href: string; label: string; icon: LucideIcon }[] = [
-  { id: "projects", href: "/#projects", label: "Projetos", icon: FolderGit2 },
   { id: "experience", href: "/#experience", label: "Trajetória", icon: Briefcase },
   { id: "skills", href: "/#skills", label: "Competências", icon: Cpu },
   { id: "certificates", href: "/#certificates", label: "Certificados", icon: Award },
+  { id: "projects", href: "/#projects", label: "Projetos", icon: FolderGit2 },
   { id: "contact", href: "/#contact", label: "Contato", icon: Mail },
 ];
 

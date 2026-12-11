@@ -42,10 +42,14 @@ export function ThemeToggle() {
         toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
       }}
       aria-label="Alternar entre tema claro e escuro"
-      className="grid size-9 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
+      className="relative flex h-8 w-14 shrink-0 items-center justify-between rounded-full border border-fg/60 bg-surface-2 px-2 text-muted transition hover:border-fg"
     >
-      <Sun className="hidden size-4 dark:block" aria-hidden />
-      <Moon className="size-4 dark:hidden" aria-hidden />
+      <Sun className="size-3.5" aria-hidden />
+      <Moon className="size-3.5" aria-hidden />
+      <span className="absolute left-0.5 top-0.5 grid size-6 place-items-center rounded-full border border-black bg-brand text-black shadow-[1px_1px_0_#000] transition-transform duration-300 dark:translate-x-6">
+        <Sun className="size-3.5 dark:hidden" aria-hidden />
+        <Moon className="hidden size-3.5 dark:block" aria-hidden />
+      </span>
     </button>
   );
 }

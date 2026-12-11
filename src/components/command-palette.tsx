@@ -55,10 +55,10 @@ export function CommandPalette() {
   const actions = useMemo<Action[]>(() => {
     const go = (hash: string) => () => router.push(`/#${hash}`);
     const sections: Action[] = [
-      ["projects", "Projetos"],
       ["experience", "Trajetória"],
       ["skills", "Competências"],
       ["certificates", "Certificados"],
+      ["projects", "Projetos"],
       ["contact", "Contato"],
     ].map(([id, label]) => ({
       id: `go-${id}`,

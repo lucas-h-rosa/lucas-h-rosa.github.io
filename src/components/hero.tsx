@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, FileText, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { RotatingWord } from "./rotating-word";
+import { StatusStrip } from "./status-strip";
 import { TerminalCard } from "./terminal-card";
 import { githubUrl, site, withBase } from "@/data/site";
 import { skills } from "@/data/profile";
@@ -14,10 +15,9 @@ const headlineWords = ["código", "integrações", "automações", "robôs", "mu
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-bg">
+    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+      <StatusStrip />
       <div className="aurora" aria-hidden />
-      <div className="bg-hex pointer-events-none absolute inset-0" aria-hidden />
-      <div className="bg-hex-glow pointer-events-none absolute inset-0" aria-hidden />
       <div
         className="pointer-events-none absolute left-1/2 top-[-12rem] h-[28rem] w-[56rem] -translate-x-1/2 rounded-full blur-3xl"
         style={{ background: "radial-gradient(closest-side, var(--glow), transparent)" }}

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { Header } from "@/components/header";
+import { CodeRain } from "@/components/code-rain";
+import { HexScatter } from "@/components/hex-scatter";
 import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -52,10 +54,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Pular para o conteúdo
           </a>
+          <CodeRain />
           <ScrollProgress />
           <SpotlightEffect />
           <Header />
-          <main id="conteudo">{children}</main>
+          <main id="conteudo" className="relative">
+            <HexScatter />
+            {children}
+          </main>
           <Footer />
         </MotionProvider>
       </body>

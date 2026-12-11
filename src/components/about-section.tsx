@@ -26,7 +26,7 @@ const files: { id: FileId; name: string }[] = [
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-line py-2.5 text-sm last:border-b-0 sm:grid-cols-[9rem_1fr]">
+    <div className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:grid-cols-[9rem_1fr]">
       <dt className="text-muted">{label}</dt>
       <dd>{children}</dd>
     </div>
@@ -87,6 +87,8 @@ function FileContent({ file }: { file: FileId }) {
 export function AboutSection() {
   const [file, setFile] = useState<FileId>("bio");
   const current = files.find((item) => item.id === file)!;
+  // Caminho no formato USUÁRIO/REPOSITÓRIO/dist/<pasta>/<arquivo>, montado com os dados do site.
+  const filePath = `${site.githubUser}/${site.repo}/dist/sobre/${current.name}`;
 
   return (
     <section id="about" aria-labelledby="about-title" className="mx-auto max-w-6xl px-5 pt-20">
@@ -97,7 +99,7 @@ export function AboutSection() {
       <div className="grid grid-cols-3 gap-3 md:grid-cols-4">
         {numbers.map((item, index) => (
           <Reveal key={item.label} delay={index * 0.05}>
-            <div className="corners bg-surface px-4 py-5 text-center">
+            <div className="corners border border-line bg-surface px-4 py-5 text-center">
               <p className="sr-only">
                 {item.value} {item.label}
               </p>
@@ -113,7 +115,7 @@ export function AboutSection() {
         <Reveal delay={0.15} className="col-span-3 md:col-span-1">
           <a
             href="#contact"
-            className="corners group flex h-full items-center justify-between gap-3 bg-surface px-4 py-5 transition hover:bg-surface-2"
+            className="corners group flex h-full items-center justify-between gap-3 border border-line bg-surface px-4 py-5 transition hover:bg-surface-2"
           >
             <span className="font-mono text-[11px] font-semibold uppercase tracking-widest">Vamos conversar?</span>
             <ArrowUpRight
@@ -131,12 +133,12 @@ export function AboutSection() {
             <span className="size-2.5 rounded-full bg-[#febc2e]" aria-hidden />
             <span className="size-2.5 rounded-full bg-[#28c840]" aria-hidden />
             <span className="ml-3 font-mono text-[11px] uppercase tracking-wider text-muted">
-              sobre_mim.exe - {current.name}
+              {site.repo}.exe - {current.name}
             </span>
           </div>
           <div className="flex items-center gap-2 border-b border-line px-4 py-2 font-mono text-xs">
             <span className="text-muted">Caminho:</span>
-            <span className="rounded bg-fg px-2 py-0.5 text-bg">C:/portfolio/sobre_mim/{current.name}</span>
+            <span className="break-all rounded bg-fg px-2 py-0.5 text-bg">{filePath}</span>
           </div>
 
           <div className="grid md:grid-cols-[14rem_1fr]">

@@ -5,6 +5,7 @@ import { Folder, FolderOpen } from "lucide-react";
 import { skills } from "@/data/profile";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
+import { TechIcon } from "./tech-icon";
 
 const groups = Object.entries(skills);
 
@@ -64,9 +65,9 @@ export function SkillsSection() {
                 >
                   <span
                     aria-hidden
-                    className="grid size-9 shrink-0 place-items-center bg-surface-2 font-mono text-xs font-bold uppercase text-accent transition group-hover:bg-brand group-hover:text-black"
+                    className="grid size-10 shrink-0 place-items-center bg-surface-2 text-accent transition group-hover:bg-bg"
                   >
-                    {item.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)}
+                    <TechIcon name={item} />
                   </span>
                   <span className="font-mono text-sm">{item}</span>
                 </li>
