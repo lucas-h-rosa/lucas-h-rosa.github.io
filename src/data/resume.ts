@@ -5,7 +5,7 @@ import { site } from "./site";
 // aparece no restante do portfólio.
 export const resumeContact = {
   phone: "(49) 99907-9270",
-  area: "Chapecó, SC · região da Efapi",
+  area: "Chapecó, SC",
 };
 
 export type ResumeVariantId = "tech" | "general";

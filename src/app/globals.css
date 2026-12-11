@@ -456,13 +456,17 @@ body::after {
   background: var(--r-brand);
 }
 .r-pill {
-  display: inline-block;
-  padding: 1mm 3.5mm;
-  border: 1px solid var(--r-brand);
-  background: rgba(43, 177, 220, 0.12);
-  color: #f2f5f8;
+  display: flex;
+  align-items: center;
+  gap: 1.6mm;
   font-size: 8.5pt;
-  font-weight: 600;
+  color: #aab4bf;
+}
+.r-pill::before {
+  content: "";
+  width: 1.8mm;
+  height: 1.8mm;
+  background: var(--r-brand);
 }
 .r-contacts {
   display: flex;
