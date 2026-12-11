@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bot, Code2, GraduationCap, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { certificates, education, skills } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -6,12 +6,6 @@ import { CountUp } from "./count-up";
 import { Reveal } from "./reveal";
 
 const technologies = new Set(Object.values(skills).flat()).size;
-
-const now = [
-  { icon: Code2, text: "Web, integrações e automação" },
-  { icon: ShieldCheck, text: "Estudando segurança da informação" },
-  { icon: Bot, text: "Robôs FTC com a WestSharks" },
-];
 
 const numbers = [
   { value: projects.length, label: "projetos" },
@@ -37,23 +31,7 @@ export function AboutSection() {
         </Reveal>
 
         <Reveal delay={0.06} className="md:col-span-2">
-          <div className="card h-full p-6">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Agora</p>
-            <ul className="mt-4 space-y-3">
-              {now.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-start gap-3 text-sm">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-2 text-accent">
-                    <Icon className="size-4" aria-hidden />
-                  </span>
-                  <span className="pt-1.5 leading-snug">{text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1} className="md:col-span-2">
-          <div className="card h-full p-6">
+          <div className="card flex h-full flex-col justify-between gap-6 p-6">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Em números</p>
             <dl className="mt-4 grid grid-cols-3 gap-2 text-center md:grid-cols-1 md:text-left lg:grid-cols-3 lg:text-center">
               {numbers.map((item) => (
@@ -71,7 +49,7 @@ export function AboutSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.14} className="md:col-span-2">
+        <Reveal delay={0.1} className="md:col-span-3">
           <div className="card h-full p-6">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Formação</p>
             <div className="mt-4 flex items-start gap-3">
@@ -88,7 +66,7 @@ export function AboutSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.18} className="md:col-span-2">
+        <Reveal delay={0.14} className="md:col-span-3">
           <a
             href="#contact"
             className="card group flex h-full items-center justify-between gap-4 p-6 transition hover:border-accent"

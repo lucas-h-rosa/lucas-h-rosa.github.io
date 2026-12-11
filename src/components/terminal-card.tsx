@@ -11,7 +11,7 @@ type Entry = { command: string; lines: string[] };
 
 const initial: Entry[] = [
   { command: "whoami", lines: [`${site.name}`, `${site.role} · ${site.location}`] },
-  { command: "cat foco.txt", lines: ["agora       web, integrações, automação", "estudando   segurança da informação", "construindo robôs FTC com a WestSharks"] },
+  { command: "echo $MOTTO", lines: ["conectar sistemas e pessoas, uma colmeia de cada vez"] },
 ];
 
 const sections: Record<string, string> = {
@@ -48,6 +48,7 @@ export function TerminalCard() {
         "curriculo     abrir o currículo em PDF",
         "github        abrir meu GitHub",
         "tema          alternar claro/escuro",
+        "cafe          (experimente)",
         "clear         limpar a tela",
       ];
     } else if (command in sections) {
@@ -66,6 +67,12 @@ export function TerminalCard() {
     } else if (command === "tema") {
       lines = ["tema alternado."];
       toggleTheme();
+    } else if (command === "cafe" || command === "café") {
+      lines = ["☕ preparando…", "build otimizado com 100% mais cafeína."];
+    } else if (command === "colmeia") {
+      lines = ["⬡⬡⬡  cada célula faz uma coisa só,", " ⬡⬡⬡ e juntas sustentam a colmeia inteira."];
+    } else if (command.startsWith("sudo")) {
+      lines = ["boa tentativa. aqui quem manda é o café."];
     } else if (command === "ls") {
       lines = projects.map((project) => project.slug);
     } else {

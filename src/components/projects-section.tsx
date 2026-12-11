@@ -21,7 +21,7 @@ export function ProjectsSection() {
         id="projects-title"
         eyebrow="Projetos"
         title="Código, contexto e decisões."
-        description="Cada projeto tem uma página com o problema, a solução e as escolhas técnicas por trás."
+        description="Todo projeto nasce de um problema. Abra um deles para ver a solução e o porquê de cada escolha técnica."
       />
 
       <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar projetos">

@@ -10,13 +10,14 @@ import { githubUrl, site, withBase } from "@/data/site";
 import { skills } from "@/data/profile";
 
 const marqueeItems = Object.values(skills).flat();
-const headlineWords = ["software", "integrações", "automações", "robôs"] as const;
+const headlineWords = ["código", "integrações", "automações", "robôs", "muito café"] as const;
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="aurora" aria-hidden />
-      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
+      <div className="bg-hex pointer-events-none absolute inset-0" aria-hidden />
+      <div className="bg-hex-glow pointer-events-none absolute inset-0" aria-hidden />
       <div
         className="pointer-events-none absolute left-1/2 top-[-12rem] h-[28rem] w-[56rem] -translate-x-1/2 rounded-full blur-3xl"
         style={{ background: "radial-gradient(closest-side, var(--glow), transparent)" }}
@@ -59,7 +60,7 @@ export function Hero() {
             className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
           >
             <span className="sr-only">
-              Eu conecto sistemas e pessoas com software, integrações, automações e robôs.
+              Eu conecto sistemas e pessoas com código, integrações, automações, robôs e muito café.
             </span>
             <span aria-hidden>
               Eu conecto sistemas e pessoas com <RotatingWord words={headlineWords} />

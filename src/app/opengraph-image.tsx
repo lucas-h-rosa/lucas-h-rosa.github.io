@@ -18,19 +18,19 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          color: "#e8ecf4",
+          color: "#ecf0f8",
           background:
-            "radial-gradient(60% 80% at 15% 20%, rgba(94,234,212,0.28), transparent), radial-gradient(50% 70% at 90% 10%, rgba(129,140,248,0.34), transparent), #090c13",
+            "radial-gradient(60% 80% at 15% 20%, rgba(96,165,250,0.30), transparent), radial-gradient(50% 70% at 90% 10%, rgba(129,140,248,0.30), transparent), #000000",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, color: "#5eead4" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, color: "#60a5fa" }}>
           <div
             style={{
               display: "flex",
               width: 56,
               height: 56,
               borderRadius: 14,
-              background: "#161c2a",
+              background: "#111116",
               alignItems: "center",
               justifyContent: "center",
             }}
@@ -41,15 +41,15 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>{site.name}</div>
-          <div style={{ fontSize: 40, color: "#8f9ab0" }}>{site.role}</div>
+          <div style={{ fontSize: 40, color: "#8d97ab" }}>{site.role}</div>
         </div>
-        <div style={{ display: "flex", gap: 14, fontSize: 26, color: "#8f9ab0" }}>
+        <div style={{ display: "flex", gap: 14, fontSize: 26, color: "#8d97ab" }}>
           <span>Web</span>
-          <span style={{ color: "#5eead4" }}>/</span>
+          <span style={{ color: "#60a5fa" }}>/</span>
           <span>Integrações</span>
-          <span style={{ color: "#5eead4" }}>/</span>
+          <span style={{ color: "#60a5fa" }}>/</span>
           <span>Automação</span>
-          <span style={{ color: "#5eead4" }}>/</span>
+          <span style={{ color: "#60a5fa" }}>/</span>
           <span>Robótica</span>
         </div>
       </div>

@@ -1,12 +1,13 @@
 import { ArrowUp } from "lucide-react";
 import { site } from "@/data/site";
+import { FooterQuip } from "./footer-quip";
 
 export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-8 text-sm text-muted sm:flex-row">
         <p>
-          © {new Date().getFullYear()} {site.name}. Feito com Next.js e muito café.
+          © {new Date().getFullYear()} {site.name}. <FooterQuip />
         </p>
         <div className="flex items-center gap-4">
           <p className="font-mono text-xs">{site.location}</p>
