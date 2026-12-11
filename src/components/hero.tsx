@@ -4,15 +4,18 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, FileText, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
+import { RotatingWord } from "./rotating-word";
 import { TerminalCard } from "./terminal-card";
 import { githubUrl, site, withBase } from "@/data/site";
 import { skills } from "@/data/profile";
 
 const marqueeItems = Object.values(skills).flat();
+const headlineWords = ["software", "integrações", "automações", "robôs"] as const;
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div className="aurora" aria-hidden />
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
       <div
         className="pointer-events-none absolute left-1/2 top-[-12rem] h-[28rem] w-[56rem] -translate-x-1/2 rounded-full blur-3xl"
@@ -55,7 +58,12 @@ export function Hero() {
             id="hero-title"
             className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
           >
-            Eu construo <span className="text-gradient">software</span> que conecta sistemas e pessoas.
+            <span className="sr-only">
+              Eu conecto sistemas e pessoas com software, integrações, automações e robôs.
+            </span>
+            <span aria-hidden>
+              Eu conecto sistemas e pessoas com <RotatingWord words={headlineWords} />
+            </span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{site.headline}</p>
 

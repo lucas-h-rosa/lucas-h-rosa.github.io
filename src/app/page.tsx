@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero";
+import { AboutSection } from "@/components/about-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { SkillsSection } from "@/components/skills-section";
@@ -25,6 +26,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <Hero />
+      <AboutSection />
       <ProjectsSection />
       <ExperienceSection />
       <SkillsSection />
