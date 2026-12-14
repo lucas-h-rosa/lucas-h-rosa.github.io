@@ -616,6 +616,10 @@ body::after {
   body {
     background: #fff !important;
   }
+  /* O grão do site viraria uma imagem de página inteira (3 MB) no PDF. */
+  body::after {
+    display: none !important;
+  }
   body > *:not(main),
   main > *:not(.resume-page),
   .no-print {
