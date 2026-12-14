@@ -51,7 +51,7 @@ export const resumeVariants: Record<ResumeVariantId, ResumeVariant> = {
     certificatePicks: [
       "Fundamentos da Inteligência Artificial",
       "Criação de prompts",
-      "Crie um site simples",
+      "Innova IA - Pollen Week",
       "Java com Android Studio",
       "UniSENAI CAMP",
       "Design de robôs",
@@ -94,7 +94,7 @@ export const resumeVariants: Record<ResumeVariantId, ResumeVariant> = {
       "IA para vendas",
       "IA para Recursos Humanos",
       "UniSENAI CAMP",
-      "Festival Sesi - 2025",
+      "Innova IA - Pollen Week",
     ],
     highlights: "interests",
     interests: [
