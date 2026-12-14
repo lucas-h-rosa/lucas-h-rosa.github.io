@@ -32,7 +32,12 @@ export const resumeVariants: Record<ResumeVariantId, ResumeVariant> = {
     role: site.role,
     availability: "Disponível para projetos freelancer, terceirizados ou por demanda",
     summary: site.summary,
-    experience,
+    // No currículo a equipe aparece pelo nome, como no perfil geral.
+    experience: experience.map((item) =>
+      item.title === "Programação, Engenharia e CAD"
+        ? { ...item, title: "Equipe de Robótica - WestSharksFTC", organization: "SESI SENAI" }
+        : item,
+    ),
     // Palavras-chave visíveis para triagem automática (ATS), só do que já fiz.
     skills: {
       ...skills,
