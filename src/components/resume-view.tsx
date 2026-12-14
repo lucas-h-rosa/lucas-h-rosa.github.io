@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Globe, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { resumeContact, resumeVariants, type ResumeVariantId } from "@/data/resume";
@@ -20,6 +20,14 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 export function ResumeView({ projects, certificates, education, languages }: Props) {
   const [variantId, setVariantId] = useState<ResumeVariantId>("tech");
   const variant = resumeVariants[variantId];
+  const router = useRouter();
+
+  // Volta exatamente para onde a pessoa estava; sem histórico (link aberto
+  // direto numa aba nova), cai na página inicial.
+  const goBack = () => {
+    if (window.history.length > 1) router.back();
+    else router.push("/");
+  };
 
   const picked = variant.certificatePicks
     .map((pick) => certificates.find((item) => item.title.includes(pick)))
@@ -37,9 +45,9 @@ export function ResumeView({ projects, certificates, education, languages }: Pro
   return (
     <div className="resume-page mx-auto max-w-[230mm] px-4 py-10">
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-fg">
-          <ArrowLeft className="size-4" aria-hidden /> Voltar ao portfólio
-        </Link>
+        <button type="button" onClick={goBack} className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-fg">
+          <ArrowLeft className="size-4" aria-hidden /> Voltar
+        </button>
         <div className="flex flex-wrap items-center gap-3">
           <div role="tablist" aria-label="Versão do currículo" className="flex rounded-md border border-line bg-surface p-1">
             {Object.values(resumeVariants).map((item) => (

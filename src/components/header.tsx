@@ -15,26 +15,43 @@ const links: { id: string; href: string; label: string; icon: LucideIcon }[] = [
   { id: "contact", href: "/#contact", label: "Contato", icon: Mail },
 ];
 
-// Descobre qual seção ocupa a faixa central da tela para destacar o link.
+// Destaca o link da seção que cruza uma linha de leitura a 35% da altura da
+// tela. Calcula pela posição de rolagem (e não por eventos de interseção) para
+// acertar também ao carregar, voltar de outra página ou rolar rápido; no topo,
+// antes da primeira seção, nenhum link fica ativo.
 function useActiveSection() {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    const elements = links
-      .map((link) => document.getElementById(link.id))
-      .filter((element): element is HTMLElement => element !== null);
-    if (elements.length === 0) return;
+    let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let current: string | null = null;
+      for (const link of links) {
+        const element = document.getElementById(link.id);
+        if (element && element.getBoundingClientRect().top <= line) current = link.id;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    // Restaurar a rolagem ao voltar pode acontecer depois da montagem.
+    const late = window.setTimeout(update, 300);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(late);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("pageshow", schedule);
+    };
   }, []);
 
   return active;
