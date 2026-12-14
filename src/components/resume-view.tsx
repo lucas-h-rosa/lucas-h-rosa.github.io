@@ -116,8 +116,11 @@ export function ResumeView({ projects, certificates, education, languages }: Pro
                         <span>{project.stack.slice(0, 4).join(" · ")}</span>
                       </li>
                     ))}
+                    <li className="r-more">
+                      <strong>e muitos outros</strong>
+                      <span>{bare(site.url)}</span>
+                    </li>
                   </ul>
-                  <p className="r-link">Portfólio completo: {bare(site.url)}</p>
                 </section>
               ) : (
                 <section>
@@ -176,6 +179,7 @@ export function ResumeView({ projects, certificates, education, languages }: Pro
                     </p>
                   </div>
                 ))}
+                <p className="r-link">e outros em {bare(site.url)}</p>
               </section>
 
             </aside>

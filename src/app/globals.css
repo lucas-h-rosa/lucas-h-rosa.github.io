@@ -492,8 +492,8 @@ body::after {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 62mm;
-  gap: 7mm;
-  padding: 7mm 10mm;
+  gap: 6mm;
+  padding: 5mm 10mm;
 }
 .r-main,
 .r-side {
@@ -598,7 +598,7 @@ body::after {
   font-size: 8.6pt;
 }
 .r-foot {
-  padding: 3mm 11mm;
+  padding: 2mm 11mm;
   background: #0a0a0a;
   color: #d4dbe2;
   font-family: var(--font-mono);
@@ -641,4 +641,11 @@ body::after {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+.r-cards li.r-more {
+  border-style: dashed;
+  border-left-style: dashed;
+  justify-content: center;
+  background: transparent;
 }

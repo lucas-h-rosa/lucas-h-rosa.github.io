@@ -33,7 +33,12 @@ export const resumeVariants: Record<ResumeVariantId, ResumeVariant> = {
     availability: "Disponível para projetos freelancer, terceirizados ou por demanda",
     summary: site.summary,
     experience,
-    skills,
+    // Palavras-chave visíveis para triagem automática (ATS), só do que já fiz.
+    skills: {
+      ...skills,
+      "Dados e integrações": [...skills["Dados e integrações"], "Automação de processos"],
+      Ferramentas: [...skills.Ferramentas, "Suporte técnico", "IoT"],
+    },
     certificatePicks: [
       "Fundamentos da Inteligência Artificial",
       "Criação de prompts",
@@ -68,11 +73,11 @@ export const resumeVariants: Record<ResumeVariantId, ResumeVariant> = {
       },
     ],
     skills: {
-      Atendimento: ["Comunicação clara e cordial"],
-      Organização: ["Documentos, registros e rotinas"],
-      Informática: ["Pacote Office e sistemas"],
-      "Apoio operacional": ["Agilidade e atenção aos detalhes"],
-      "Trabalho em equipe": ["Responsabilidade e colaboração"],
+      Atendimento: ["Atendimento ao cliente", "Comunicação clara e cordial", "Suporte e orientação"],
+      "Administrativo": ["Rotinas administrativas", "Documentos e cadastros", "Registros e arquivos", "Relatórios"],
+      Informática: ["Pacote Office", "Excel", "Word", "Sistemas corporativos", "Python", "Suporte técnico"],
+      "Apoio operacional": ["Logística", "Conferência e separação", "Controle de estoque", "Agilidade e atenção aos detalhes"],
+      "Perfil": ["Trabalho em equipe", "Proatividade", "Responsabilidade", "Organização", "Aprendizado rápido"],
     },
     certificatePicks: [
       "Microsoft Excel",
